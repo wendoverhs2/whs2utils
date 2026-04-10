@@ -1,3 +1,18 @@
+[project]
+name = "whs2utils"
+version = "0.1.0"
+description = "Wendover HS2 CLI utilities"
+authors = [
+    { name = "James Harrington" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0"
+]
+
+[project.scripts]
+whs2utils = "whs2utils.cli:cli"
+
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"

@@ -4,10 +4,10 @@ import copy
 from dataclasses import dataclass, fields, asdict
 from typing import Dict, List
 from datetime import datetime
-from noisemodels import *
-from noiseio import *
-from noisecalc import *
-from noisesensitivity import *
+from .noisemodels import *
+from .noiseio import *
+from .noisecalc import *
+from .noisesensitivity import *
 import logging
 
 def run():
@@ -18,7 +18,7 @@ def run():
     logging.basicConfig(
         filename=f"noisedata/logs/log-{run}.log",
         filemode="w",
-        level=logging.DEBUG, # logging.INFO
+        level=logging.INFO, # logging.INFO
         format="%(asctime)s [%(levelname)s] %(message)s",
     )
 

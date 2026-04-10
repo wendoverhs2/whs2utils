@@ -1,7 +1,7 @@
 import math
 from dataclasses import dataclass, fields, asdict
 from typing import Dict, List
-from noisecore import *
+from .noisecore import *
 
 @dataclass
 class Source:
@@ -69,6 +69,21 @@ class SensitivityResult:
     basespl: float
     deltadb: float
     deltaspl: float
+
+@dataclass
+class GoalSeekResult:
+    run: str
+    receptor: str
+    param: str
+    param_keys_in_bucket: str
+    barrier1: str
+    barrier2: str
+    sources: str
+    target_db: float
+    solved_kph: str
+    final_maxdb: str
+    status: str
+    iterations: int
 
 @dataclass
 class Result:

@@ -1,12 +1,12 @@
 import sys
 import math
-from noisecalc import *
-from noisemodels import Param
+from .noisecalc import *
+from .noisemodels import Param
 
 sensitivity_funcs = []
 
 def sensitivity(func):
-    #sensitivity_funcs.append(func)
+    sensitivity_funcs.append(func)
     return func
 
 @sensitivity
@@ -234,6 +234,20 @@ def v_2510(p):
 #     p.rht = p.rht / 1.1
 
 @sensitivity
+def down_264kph(p):
+    p.kph = 264.0
+    if p.dirn == "s":
+        p.dirn = "n"
+        p.toffset += 6.135
+
+@sensitivity
+def down_288kph(p):
+    p.kph = 288.0
+    if p.dirn == "s":
+        p.dirn = "n"
+        p.toffset += 6.135
+
+@sensitivity
 def down_330kph(p):
     p.kph = 330.0
     if p.dirn == "s":
@@ -257,6 +271,20 @@ def down_360kph(p):
 @sensitivity
 def up_360kph(p):
     p.kph = 360.0
+    if p.dirn == "n":
+        p.dirn = "s"
+        p.toffset -= 6.135
+
+@sensitivity
+def up_264kph(p):
+    p.kph = 264.0
+    if p.dirn == "n":
+        p.dirn = "s"
+        p.toffset -= 6.135
+
+@sensitivity
+def up_288kph(p):
+    p.kph = 288.0
     if p.dirn == "n":
         p.dirn = "s"
         p.toffset -= 6.135

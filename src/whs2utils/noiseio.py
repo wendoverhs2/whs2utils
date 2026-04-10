@@ -1,5 +1,5 @@
 import csv
-from noisemodels import *
+from .noisemodels import *
 from typing import Dict, List
 
 def parse_float_list(value: str) -> List[float]:

@@ -1,7 +1,7 @@
 import math
 import logging
-from noisemodels import *
-from noisecore import *
+from .noisemodels import *
+from .noisecore import *
 
 EPS = 1e-12
 
