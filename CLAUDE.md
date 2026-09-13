@@ -12,8 +12,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 # Install in editable mode
 pip install -e .
 
-# Run the noise analysis (only meaningful command)
-whs2utils todo
+# Run the noise analysis
+whs2utils makenoise
+
+# Goal-seek the train speed that yields a target LaMAX per receptor
+whs2utils goalseek --target 57.5 --lo 100 --hi 400
 ```
 
 The run requires CSV input files to exist in `noisedata/` and a `noisedata/logs/` directory:
@@ -22,11 +25,11 @@ The run requires CSV input files to exist in `noisedata/` and a `noisedata/logs/
 - `noisedata/WHS2 Noise Analysis 2025 - Sources.csv`
 - `noisedata/WHS2 Noise Analysis 2025 - Params.csv`
 
-Outputs are written to `noisedata/<timestamp>_results.csv`, `_impacts.csv`, `_sresults.csv`, and `_params.csv`.
+`makenoise` writes `noisedata/<timestamp>_results.csv`, `_impacts.csv`, `_sresults.csv`, `_params.csv`, and `_receptors.csv`. `goalseek` writes `noisedata/<timestamp>_goalseek.csv`.
 
 ## Architecture
 
-All source files are in `src/whs2utils/`. Modules use bare imports (`from noisemodels import *`) rather than package-qualified imports.
+All source files are in `src/whs2utils/`. Modules use package-relative imports (`from .noisemodels import *`).
 
 ### Module responsibilities
 
@@ -36,7 +39,8 @@ All source files are in `src/whs2utils/`. Modules use bare imports (`from noisem
 - **`noiseio.py`** — CSV load/write: `load_receptors_csv()`, `load_barriers_csv()`, `load_sourcesets_csv()`, `load_params_csv()`, `write_list_to_csv()`
 - **`noiserun.py`** — Orchestration: `run()` loads data, iterates all receptor×param combos, calls `runscenario()` and `runsensitivity()`, writes outputs
 - **`noisesensitivity.py`** — Sensitivity variants registered via `@sensitivity` decorator; `sensitivity_funcs` list is iterated in `noiserun.run()`
-- **`cli.py`** — Click CLI entry point; `whs2utils todo` calls `noiserun.run()`
+- **`noisegoalseek.py`** — `run_goalseek()`: solves for the train speed (kph) hitting a target LaMAX per unique (param-signature, receptor) pair; param sets differing only in kph are deduplicated
+- **`cli.py`** — Click CLI entry point; `whs2utils makenoise` calls `noiserun.run()`, `whs2utils goalseek` calls `noisegoalseek.run_goalseek()`
 
 ### Noise model concepts
 
